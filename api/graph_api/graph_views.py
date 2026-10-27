@@ -14,7 +14,7 @@ log = logging.getLogger('graph')
 def execute_graph(request: Request, obj_in: BaseGraphSchema):
     print('登陆之后的用户名： '+request.state.username)
     question = obj_in.user_input
-    config = obj_in.config.model_dump()
+    config = obj_in.config.model_dump() #model_dump() 是 Pydantic 的方法，把模型对象转换成 Python 字典。
     print(config)
 
     result = ''  # AI助手的最后一条消息

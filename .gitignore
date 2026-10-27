@@ -32,3 +32,6 @@ logs/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Personal learning notes and publishing drafts
+/.local-notes/

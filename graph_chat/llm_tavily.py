@@ -21,11 +21,7 @@ llm=ChatOpenAI(
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
 
-# llm = ChatOpenAI(  # openai的
-#     temperature=0,
-#     model='qwen3.8-max',
-#     api_key="sk-ws-H.EMLDXRX.GiEP.MEQCIFXNRjAVohlAVGMZrZI37bmqrN44fsyMfDOVqArTi_zTAiAx4fwP7Ck8vx-2FARyJV3hnV_Gsi9U28_8K9OVot1qlg",
-#     base_url="https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1")
+
 
 # llm = ChatOpenAI(   # 用的自己的服务器部署的大模型
 #     temperature=0.8,
@@ -34,23 +30,7 @@ llm=ChatOpenAI(
 #     openai_api_base="http://localhost:6006/v1"
 # )
 
-# llm = ChatOpenAI(  # openai的
-#     temperature=0,
-#     model='gpt-4o',
-#     api_key="sk-doD81WgxSoF9A6xYzhgW7GUh5frRwPETI8mDq3ce4UaWnCPF",
-#     base_url="https://xiaoai.plus/v1")
 
-# llm = ChatOpenAI(  # openai的
-#     temperature=0,
-#     model='claude-3-7-sonnet-20250219',
-#     api_key="sk-doD81WgxSoF9A6xYzhgW7GUh5frRwPETI8mDq3ce4UaWnCPF",
-#     base_url="https://xiaoai.plus/v1")
-
-# llm = ChatOpenAI(
-#     temperature=0,
-#     model='deepseek-chat',
-#     api_key="sk-6c90758171ea4cf799171ec689a26444",
-#     base_url="https://api.deepseek.com")
 
 
 # 初始化搜索工具，限制结果数量为2
