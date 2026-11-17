@@ -16,7 +16,7 @@ from langchain_community.chat_models.tongyi import ChatTongyi
 #llm = ChatTongyi(model="qwen3.8-max")
 
 llm=ChatOpenAI(
-    model = "qwen3.8-max",
+    model = "qwen3.8-flash",
 
     base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
 )

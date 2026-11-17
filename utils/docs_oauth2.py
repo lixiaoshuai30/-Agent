@@ -41,4 +41,5 @@ class MyOAuth2PasswordBearer(OAuth2PasswordBearer):
             if re.match(request_path, path):
                 return ''
         else:  # 请求路径不是白名单里面的
-            return super().__call__(request)
+            # 父类也是异步方法，等待它完成请求头处理后再返回。
+            return await super().__call__(request)

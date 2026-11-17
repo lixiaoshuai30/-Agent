@@ -1,7 +1,7 @@
-# from graph_chat.llm_tavily import llm
-#
-# result = llm.invoke("你好，请简单介绍一下自己")
-# print(result.content)
+from graph_chat.llm_tavily import llm
+
+result = llm.invoke("你好，请简单介绍一下自己")
+print(result.content)
 
 # from langchain_core.tools import tool
 # from graph_chat.llm_tavily import llm
@@ -18,10 +18,10 @@
 # print(result)
 # print(result.tool_calls)
 
-from tools.retriever_vector import embeddings_model
-
-result = embeddings_model.embed_query("怎么才能退票呢")
-
-print(type(result))
-print(len(result))
+# from tools.retriever_vector import embeddings_model
+#
+# result = embeddings_model.embed_query("怎么才能退票呢")
+#
+# print(type(result))
+# print(len(result))
 

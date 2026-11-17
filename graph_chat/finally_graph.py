@@ -1,7 +1,6 @@
 import uuid
 
 from langchain_core.messages import ToolMessage
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.constants import START, END
 from langgraph.graph import StateGraph
 from langgraph.prebuilt import tools_condition
@@ -103,13 +102,18 @@ def route_to_workflow(state: dict) -> str:
 
 builder.add_conditional_edges("fetch_user_info", route_to_workflow)  # 根据获取用户信息进行路由
 
-memory = MemorySaver()
-graph = builder.compile(
-    checkpointer=memory,
-    interrupt_before=[
-        "update_flight_sensitive_tools",
-        "book_car_rental_sensitive_tools",
-        "book_hotel_sensitive_tools",
-        "book_excursion_sensitive_tools",
-    ]
+# LangGraph 到达这些业务写入节点前先暂停，等待用户确认。
+CONFIRMATION_NODES = (
+    "update_flight_sensitive_tools",
+    "book_car_rental_sensitive_tools",
+    "book_hotel_sensitive_tools",
+    "book_excursion_sensitive_tools",
 )
+
+
+# FastAPI 启动时传入 SQLite 保存器，LangGraph 用它保存和恢复图状态。
+def compile_graph(checkpointer):
+    return builder.compile(
+        checkpointer=checkpointer,
+        interrupt_before=list(CONFIRMATION_NODES),
+    )

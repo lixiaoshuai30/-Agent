@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能旅行助手</title>
+  <link rel="stylesheet" href="chat.css">
+  <script defer src="chat.js"></script>
+</head>
+<body>
+  <!-- 登录表单的 name 对应 /api/login/ 正文中的字段。 -->
+  <main id="login-screen" class="login-screen">
+    <form id="login-form" class="login-form">
+      <span class="brand-mark" aria-hidden="true">旅</span>
+      <h1>智能旅行助手</h1>
+      <p>登录后查看和继续你的旅行会话。</p>
+      <label for="username">用户名</label>
+      <input id="username" name="username" autocomplete="username" required autofocus>
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button id="login-button" class="primary" type="submit">登录</button>
+    </form>
+  </main>
+
+  <!-- 登录成功后由 chat.js 显示，左侧列表和右侧消息由接口数据生成。 -->
+  <div id="workspace" class="workspace" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="会话">
+      <div class="sidebar-brand"><span class="brand-mark" aria-hidden="true">旅</span> 智能旅行助手</div>
+      <button id="new-session" class="primary" type="button">＋ 新建会话</button>
+      <h2>历史会话</h2>
+      <nav id="sessions" class="sessions" aria-label="历史会话"></nav>
+      <footer class="sidebar-footer">
+        <span id="account-name"></span>
+        <button id="logout" class="quiet" type="button">退出</button>
+      </footer>
+    </aside>
+
+    <main class="conversation">
+      <header class="conversation-header">
+        <button id="toggle-sidebar" class="quiet mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">会话</button>
+        <h1 id="conversation-title">旅行会话</h1>
+        <button id="delete-session" class="quiet danger" type="button" hidden>删除会话</button>
+      </header>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="conversation-bottom">
+        <p id="chat-error" class="error" role="alert" hidden></p>
+        <!-- 会话详情中的 confirmation_required 决定是否显示确认按钮。 -->
+        <div id="confirmation" class="confirmation" hidden>
+          <span>这段会话有一项待确认操作。</span>
+          <button id="confirm-action" class="primary" type="button">确认执行</button>
+        </div>
+        <form id="composer" class="composer" hidden>
+          <label for="message-input" class="sr-only">消息</label>
+          <textarea id="message-input" name="message" rows="2" maxlength="8000" placeholder="输入你的旅行问题" required></textarea>
+          <button id="send-message" class="primary" type="submit">发送</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

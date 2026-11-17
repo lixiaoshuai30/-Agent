@@ -57,7 +57,7 @@ flowchart TD
     class SQLite,MySQL store
 ```
 
-Gradio 与 API 分别持有工作流实例，共用业务工具与助手定义。Gradio 使用固定示例旅客，直接调用工作流；API 入口经过 JWT 校验，二者不共享同一份内存会话。
+Gradio 与 API 分别持有工作流实例，共用业务工具与助手定义。Gradio 使用固定示例旅客和进程内存。FastAPI 聊天页面经过 JWT 校验，会话状态保存在本地 SQLite。
 
 ## 核心实现
 
@@ -67,7 +67,7 @@ Gradio 与 API 分别持有工作流实例，共用业务工具与助手定义�
 | 工具权限分组 | 只读工具与写入工具分组，图编译时为写入节点配置 `interrupt_before` | [业务助手](graph_chat/agent_assistant.py) |
 | 工作流恢复 | 使用相同会话配置，在确认后恢复被暂停的图 | [API 入口](api/graph_api/graph_views.py) |
 | FAQ 检索 | 按 Markdown 二级标题分块，计算 embedding，以 NumPy 点积排序，返回前两个分块 | [检索器](tools/retriever_vector.py) |
-| 会话上下文 | `thread_id`、消息累积和 `MemorySaver` 维护进程内状态 | [状态定义](graph_chat/state.py) |
+| 会话上下文 | FastAPI 使用 SQLite 检查点和 `thread_id` 恢复上下文，Gradio 使用 `MemorySaver` | [会话实现](docs/chat_sessions.md) |
 | 虚构数据集 | 标准库生成小型 SQLite，使用未来日期，拒绝覆盖已有文件 | [数据生成器](scripts/create_demo_db.py) |
 
 各助手复用同一模型配置，通过不同提示词、工具集合与图节点承担业务角色。
@@ -102,6 +102,8 @@ python -m graph_chat.graph_gradio
 
 默认地址：[Gradio](http://127.0.0.1:7860)。API 服务使用 `python main.py` 启动，接口文档默认位于 [Swagger](http://127.0.0.1:8000/docs)，需要额外配置 MySQL 与用户表。
 
+启动 FastAPI 后，可以打开[会话管理页面](http://127.0.0.1:8000/static/chat/index.html)，用现有账号登录。页面支持新建、续聊和删除。详见[会话功能使用和源码讲解](docs/chat_sessions.md)。
+
 安装、模型配置、数据库说明和 Windows 环境参数见 [运行与使用](docs/运行与使用.md)。
 
 ## 测试
@@ -130,7 +132,7 @@ docs/            运行说明与测试边界
 ## 当前限制
 
 - 预订以资源记录上的 `booked` 字段演示，尚无独立用户订单、库存和并发控制。
-- 会话检查点保存在内存中，重启后丢失；Gradio 暂不支持多用户会话隔离。
+- Gradio 会话检查点保存在内存中，重启后丢失；Gradio 暂不支持多用户会话隔离。
 - API 登录身份与业务旅客 ID 的资源授权绑定尚不完整。
 - FAQ 检索尚未加入引用保障与系统性质量评测。
 
